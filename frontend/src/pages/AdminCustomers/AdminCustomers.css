@@ -3,6 +3,9 @@
     color: var(--text-primary, #222);
 }
 
+/* Theme-aware table surfaces */
+.admin-customers { color: var(--text-color); }.customers-header h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.customers-header p, .customers-toolbar span, .customer-stat-card span { color: var(--text-muted); }.customer-stat-card, .customers-content, .customer-orders-table-wrapper { border-color: var(--border-color); background: var(--surface); box-shadow: var(--shadow-sm); }.customers-toolbar input { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }.customers-table th, .customers-table td, .customer-orders-table th, .customer-orders-table td { border-color: var(--border-color); color: var(--text-color); }.customers-table th, .customer-orders-table th { background: var(--surface-muted); color: var(--text-muted); }.customers-table tbody tr:hover, .customer-orders-table tbody tr:hover { background: var(--surface-muted); }.customer-modal, .order-detail-modal { background: var(--surface); color: var(--text-color); }
+
 .customers-header {
     display: flex;
     justify-content: space-between;
@@ -688,3 +691,5 @@
         padding-left: 74px;
     }
 }
+
+.admin-customers { color: var(--text-color); }.customers-header h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.customers-header p, .customers-toolbar span, .customer-stat-card span { color: var(--text-muted); }.customer-stat-card, .customers-content, .customer-orders-table-wrapper { border-color: var(--border-color); background: var(--surface); box-shadow: var(--shadow-sm); }.customers-toolbar input { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }.customers-table th, .customers-table td, .customer-orders-table th, .customer-orders-table td { border-color: var(--border-color); color: var(--text-color); }.customers-table th, .customer-orders-table th { background: var(--surface-muted); color: var(--text-muted); }.customers-table tbody tr:hover, .customer-orders-table tbody tr:hover { background: var(--surface-muted); }.customer-modal, .order-detail-modal { background: var(--surface); color: var(--text-color); }

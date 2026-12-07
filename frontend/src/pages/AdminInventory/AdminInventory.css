@@ -5,6 +5,9 @@
     color: #222;
 }
 
+/* Theme-aware table surfaces */
+.admin-inventory { color: var(--text-color); }.inventory-heading h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.inventory-heading p, .inventory-summary-card span, .inventory-history-summary span, .inventory-product span, .inventory-history-pagination { color: var(--text-muted); }.inventory-refresh-button, .inventory-toolbar input, .inventory-toolbar select, .inventory-history-toolbar input, .inventory-history-toolbar select, .inventory-history-pagination button { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }.inventory-summary-card, .inventory-history-summary > div, .inventory-table-container { border-color: var(--border-color); background: var(--surface); box-shadow: var(--shadow-sm); }.inventory-table th, .inventory-table td { border-color: var(--border-color); color: var(--text-color); }.inventory-table th { background: var(--surface-muted); color: var(--text-muted); }.inventory-table tbody tr:hover { background: var(--surface-muted); }.inventory-product img { background: var(--surface-muted); }.inventory-modal { background: var(--surface); color: var(--text-color); }.inventory-modal input, .inventory-modal textarea { background: var(--surface); color: var(--text-color); border-color: var(--border-color); }
+
 .inventory-heading {
     display: flex;
     justify-content: space-between;
@@ -479,3 +482,5 @@
         flex-direction: column;
     }
 }
+
+.admin-inventory { color: var(--text-color); }.inventory-heading h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.inventory-heading p, .inventory-summary-card span, .inventory-history-summary span, .inventory-product span, .inventory-history-pagination { color: var(--text-muted); }.inventory-refresh-button, .inventory-toolbar input, .inventory-toolbar select, .inventory-history-toolbar input, .inventory-history-toolbar select, .inventory-history-pagination button { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }.inventory-summary-card, .inventory-history-summary > div, .inventory-table-container { border-color: var(--border-color); background: var(--surface); box-shadow: var(--shadow-sm); }.inventory-table th, .inventory-table td { border-color: var(--border-color); color: var(--text-color); }.inventory-table th { background: var(--surface-muted); color: var(--text-muted); }.inventory-table tbody tr:hover { background: var(--surface-muted); }.inventory-product img { background: var(--surface-muted); }.inventory-modal { background: var(--surface); color: var(--text-color); }.inventory-modal input, .inventory-modal textarea { background: var(--surface); color: var(--text-color); border-color: var(--border-color); }

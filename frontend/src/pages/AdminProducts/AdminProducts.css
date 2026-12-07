@@ -6,6 +6,9 @@
     color: #222;
 }
 
+/* Theme-aware table surfaces */
+.admin-products { color: var(--text-color); }.admin-products-heading h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.admin-products-heading p, .admin-product-info span { color: var(--text-muted); }.products-toolbar input, .products-toolbar select { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }.products-table-container { border-color: var(--border-color); background: var(--surface); box-shadow: var(--shadow-sm); }.admin-products-table th, .admin-products-table td { border-color: var(--border-color); color: var(--text-color); }.admin-products-table th { background: var(--surface-muted); color: var(--text-muted); }.admin-products-table tbody tr:hover { background: var(--surface-muted); }.admin-product-info img { background: var(--surface-muted); }.product-modal { background: var(--surface); color: var(--text-color); }.product-modal input, .product-modal textarea { background: var(--surface); color: var(--text-color); border-color: var(--border-color); }
+
 .admin-products-heading {
     display: flex;
     align-items: center;
@@ -327,3 +330,5 @@
         gap: 12px;
     }
 }
+
+.admin-products { color: var(--text-color); }.admin-products-heading h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.admin-products-heading p, .admin-product-info span { color: var(--text-muted); }.products-toolbar input, .products-toolbar select { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }.products-table-container { border-color: var(--border-color); background: var(--surface); box-shadow: var(--shadow-sm); }.admin-products-table th, .admin-products-table td { border-color: var(--border-color); color: var(--text-color); }.admin-products-table th { background: var(--surface-muted); color: var(--text-muted); }.admin-products-table tbody tr:hover { background: var(--surface-muted); }.admin-product-info img { background: var(--surface-muted); }.product-modal { background: var(--surface); color: var(--text-color); }.product-modal input, .product-modal textarea { background: var(--surface); color: var(--text-color); border-color: var(--border-color); }
