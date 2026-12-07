@@ -19,7 +19,7 @@ export default function Sidebar() {
 
             {user && (
                 <>
-                    <Link to="/my-orders">📦 My Orders</Link>
+                    <Link to="/my-orders">My Orders</Link>
                     <hr />
                 </>
             )}
