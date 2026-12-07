@@ -525,3 +525,5 @@
         padding: 14px;
     }
 }
+
+.admin-address-requests { color: var(--text-color); }.aar-header h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.aar-header p, .aar-request-meta, .aar-request-card p { color: var(--text-muted); }.aar-request-card, .aar-modal { border-color: var(--border-color); background: var(--surface); color: var(--text-color); box-shadow: var(--shadow-sm); }.aar-filters button { border-color: var(--border-color); background: var(--surface); color: var(--text-muted); }.aar-filters button.active { border-color: var(--brand); background: var(--brand); color: #fff; }.aar-request-card:hover { border-color: var(--brand); }.aar-modal input, .aar-modal textarea { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }

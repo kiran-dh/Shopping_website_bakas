@@ -23,3 +23,5 @@
 .page-container p {
   margin-bottom: 12px;
 }
+
+.page-container { margin: 56px auto; padding: clamp(28px, 5vw, 56px); border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }.page-container h1 { color: var(--text-strong); font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); letter-spacing: -.05em; }.page-container h3 { color: var(--text-strong); }.page-container p { color: var(--text-muted); }

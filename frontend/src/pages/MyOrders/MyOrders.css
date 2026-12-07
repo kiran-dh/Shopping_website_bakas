@@ -170,3 +170,5 @@
         margin-left: auto;
     }
 }
+
+.my-orders-page { color: var(--text-color); }.my-orders-header h1 { color: var(--text-strong); font-family: var(--font-display); letter-spacing: -.04em; }.order-card, .orders-modal { border-color: var(--border-color); background: var(--surface); color: var(--text-color); box-shadow: var(--shadow-sm); }.orders-filters button, .orders-refresh-btn { border-color: var(--border-color); background: var(--surface); color: var(--text-muted); }.orders-filters button.active { border-color: var(--brand); background: var(--brand); color: #fff; }.order-card:hover { border-color: var(--brand); }.order-details, .return-status-section { background: var(--surface-muted); }.orders-modal input, .orders-modal textarea, .orders-modal select { border-color: var(--border-color); background: var(--surface); color: var(--text-color); }
