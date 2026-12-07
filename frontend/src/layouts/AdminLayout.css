@@ -28,7 +28,7 @@
     padding: 25px 16px;
     display: flex;
     flex-direction: column;
-    background: #1e293b;
+    background: var(--sidebar-bg);
     color: #f8fafc;
 }
 
