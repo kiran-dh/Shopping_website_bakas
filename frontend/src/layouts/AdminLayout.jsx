@@ -168,6 +168,10 @@ export default function AdminLayout({ darkMode, ToggleTheme }) {
                     ↪ Logout
                 </button>
 
+                <NavLink to="/" className="admin-home-link">
+                    Go to home
+                </NavLink>
+
             </aside>
 
             <main className="admin-main">
