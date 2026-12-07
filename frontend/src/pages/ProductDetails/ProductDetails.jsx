@@ -27,7 +27,7 @@ function ProductDetails({handleAddToCart,ToggleWishList,wishList}) {
             (item) => item?.id === product?.id
         ) || false;
 
-    if(isLoading) return <h1>Loading Content Please Wait....</h1>
+    if (isLoading) return <div className="catalog-state">Loading product details…</div>;
 
     return (
     <div className="product-details">
