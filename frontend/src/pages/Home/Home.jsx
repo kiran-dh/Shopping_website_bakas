@@ -79,15 +79,23 @@ function Home({
     }, []);
 
     if (isLoading) {
-        return <h1>Loading Content Please Wait....</h1>;
+        return <div className="catalog-state">Loading the collection…</div>;
     }
 
     if (sortedList.length === 0) {
-        return <h1>No Result Found</h1>;
+        return <div className="catalog-state">No products match these filters.</div>;
     }
 
     return (
         <div className="home">
+            <div className="catalog-intro">
+                <div>
+                    <p className="eyebrow">Thoughtfully selected</p>
+                    <h1>Everyday, elevated.</h1>
+                    <p>Discover products chosen for the details that make a difference.</p>
+                </div>
+                <span className="product-count">{sortedList.length} products</span>
+            </div>
             <div className="filters">
                 <select
                     value={selectedCategory}
