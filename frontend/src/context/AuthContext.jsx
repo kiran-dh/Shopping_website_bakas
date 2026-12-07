@@ -1,59 +1,93 @@
+
 import { createContext, useContext, useEffect, useState } from "react";
+
 import {
     GoogleAuthProvider,
     signInWithPopup,
     signOut,
+    onAuthStateChanged
 } from "firebase/auth";
+
 import { auth } from "../firebase";
-import { onAuthStateChanged } from "firebase/auth";
 import { api } from "../api/api";
 
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-
     const [user, setUser] = useState(null);
+    const [profile, setProfile] = useState(null);
+    const [loading, setLoading] = useState(true);
 
-    useEffect(()=>{
-        const unsubscribe= onAuthStateChanged(
+    useEffect(() => {
+        if (import.meta.env.DEV) {
+            window.getFirebaseToken = async () => {
+                const currentUser = auth.currentUser;
+
+                if (!currentUser) {
+                    throw new Error("Please login first");
+                }
+
+                return await currentUser.getIdToken(true);
+            };
+        }
+
+        return () => {
+            delete window.getFirebaseToken;
+        };
+    }, []);
+
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(
             auth,
-            (currentUser)=>{
-                setUser(currentUser)
+            async (currentUser) => {
+                setUser(currentUser);
+                setProfile(null);
+
+                if (currentUser) {
+                    try {
+                        const userProfile = await api("/users/check");
+                        setProfile(userProfile);
+                    } catch (error) {
+                        console.error("Backend user sync failed:", error);
+                    }
+                }
+
+                setLoading(false);
             }
-        )
-        return ()=>unsubscribe();
-    },[])
+        );
+
+        return () => unsubscribe();
+    }, []);
 
     const loginWithGoogle = async () => {
         const provider = new GoogleAuthProvider();
 
-        
         try {
-            const result = await signInWithPopup(
-                auth,
-                provider
-            );
-
-            setUser(result.user);
-
-            const data = await api("/users/check")
-            console.log(data);
-
+            await signInWithPopup(auth, provider);
         } catch (error) {
-            console.log(error);
+            console.error("Login error:", error);
+            throw error;
         }
     };
 
     const logout = async () => {
-        await signOut(auth);
-
-        setUser(null);
+        try {
+            await signOut(auth);
+            setUser(null);
+            setProfile(null);
+        } catch (error) {
+            console.error("Logout error:", error);
+            throw error;
+        }
     };
 
     return (
         <AuthContext.Provider
             value={{
                 user,
+                profile,
+                role: profile?.role || "customer",
+                loading,
                 loginWithGoogle,
                 logout
             }}

@@ -20,6 +20,7 @@ export const api = async (endpoint, options = {}) => {
         }
     });
 
+
     const data = await response.json();
 
     if (!response.ok) {

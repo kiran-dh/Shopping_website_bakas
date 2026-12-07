@@ -1,19 +1,25 @@
-import express from "express"
-import { getProducts , getProductsById , createProducts, updateProductsById , deleteProductsById} from "../controllers/productController.js"
-import parseProductId from "../middleware/productId.js"
+import express from "express";
+import {
+    getProducts,
+    getProductsById,
+    createProducts,
+    updateProductsById,
+    deleteProductsById
+} from "../controllers/productController.js";
 
-const router = express.Router()
+import parseProductId from "../middleware/productId.js";
+import { authenticateUser } from "../middleware/authenticateUser.js";
+import requireAdmin from "../middleware/requireAdmin.js";
 
+const router = express.Router();
 
-router.get("/",getProducts)
+// Public routes
+router.get("/", getProducts);
+router.get("/:id", parseProductId, getProductsById);
 
-router.get("/:id",parseProductId,getProductsById)
-
-router.post("/",createProducts)
-
-router.patch("/:id",parseProductId,updateProductsById)
-
-router.delete("/:id",parseProductId,deleteProductsById)
+// Admin-only routes
+router.post("/", authenticateUser, requireAdmin, createProducts);
+router.patch("/:id", authenticateUser, requireAdmin, parseProductId, updateProductsById);
+router.delete("/:id", authenticateUser, requireAdmin, parseProductId, deleteProductsById);
 
 export default router;
-

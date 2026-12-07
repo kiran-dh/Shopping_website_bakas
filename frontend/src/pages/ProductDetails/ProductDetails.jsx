@@ -1,7 +1,6 @@
 import "./ProductDetails.css"
 import { useParams } from "react-router-dom";
 import { useEffect , useState } from "react";
-import WishList from "../WishList/WishList";
 import { api } from "../../api/api.js";
 
 function ProductDetails({handleAddToCart,ToggleWishList,wishList}) {
@@ -66,8 +65,12 @@ function ProductDetails({handleAddToCart,ToggleWishList,wishList}) {
             {inWishList? "❤️":"🤍"}
         </button>
 
-        <button className="add-cart-btn" onClick={()=>handleAddToCart(product)}>
-            Add To Cart
+        <button
+            className="add-cart-btn"
+            onClick={() => handleAddToCart(product)}
+            disabled={product.stock === 0}
+        >
+            {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
         </button>
         </div>
     </div>

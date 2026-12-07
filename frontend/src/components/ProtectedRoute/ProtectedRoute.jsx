@@ -1,15 +1,16 @@
+
+import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
-export default function ProtectedRoute({children}){
+export default function ProtectedRoute({ children }) {
+    const { user, loading } = useAuth();
 
-    const{user}=useAuth();
+    if (loading) {
+        return <h2>Loading...</h2>;
+    }
 
-    if(!user){
-        return(
-            <div>
-                <h1>Please login with your google account</h1>
-            </div>
-        )
+    if (!user) {
+        return <Navigate to="/" replace />;
     }
 
     return children;

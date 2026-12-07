@@ -32,11 +32,12 @@ export default function ProductCard({ product , setCartItems , handleAddToCart, 
       >
         {inWishList? "❤️":"🤍"}
       </button>
-      <button 
-        className="add-cart-btn"
-        onClick={()=>handleAddToCart(product)}
+      <button
+          className="add-cart-btn"
+          onClick={() => handleAddToCart(product)}
+          disabled={product.stock === 0}
       >
-        Add to Cart
+          {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
       </button>
       
     </div>
