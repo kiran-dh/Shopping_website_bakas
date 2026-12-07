@@ -1,6 +1,7 @@
 import "./Header.css";
 import { Link } from "react-router-dom";
-import bakasLogo from "../../assets/bakas-logo-showcase.png";
+import bakasLogoLight from "../../assets/bakas-logo-light.png";
+import bakasLogoDark from "../../assets/bakas-logo-dark.png";
 
 function Header({
   searchText,
@@ -17,10 +18,8 @@ function Header({
   return (
     <header className="header">
       <Link to="/" className="store-logo" aria-label="Bakas home">
-        <span
-          className="store-logo-art"
-          style={{ backgroundImage: `url(${bakasLogo})` }}
-        />
+        <img className="store-logo-light" src={bakasLogoLight} alt="Bakas" />
+        <img className="store-logo-dark" src={bakasLogoDark} alt="Bakas" />
       </Link>
 
       <div className="search-container">
