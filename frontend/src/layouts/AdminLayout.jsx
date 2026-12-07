@@ -9,6 +9,7 @@ import {
 
 import { useAuth } from "../context/AuthContext";
 import { api } from "../api/api";
+import bakasLogo from "../assets/bakas-logo-showcase.png";
 import "./AdminLayout.css";
 
 export default function AdminLayout({ darkMode, ToggleTheme }) {
@@ -132,7 +133,11 @@ export default function AdminLayout({ darkMode, ToggleTheme }) {
             <aside className="admin-sidebar">
 
                 <div className="admin-brand">
-                    <h2>Admin Panel</h2>
+                    <div
+                        className="admin-brand-logo"
+                        style={{ backgroundImage: `url(${bakasLogo})` }}
+                        aria-label="Bakas"
+                    />
                     <span>Store Management</span>
                 </div>
 

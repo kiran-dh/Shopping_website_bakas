@@ -43,6 +43,15 @@
     color: #ffffff;
 }
 
+.admin-brand-logo {
+    width: 150px;
+    height: 52px;
+    margin-bottom: 7px;
+    background-repeat: no-repeat;
+    background-position: -17px -22px;
+    background-size: 275px auto;
+}
+
 .admin-brand span {
     font-size: 12px;
     color: #94a3b8;
