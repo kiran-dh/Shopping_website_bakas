@@ -12,6 +12,9 @@
     color: var(--text-color, #1f2937);
 }
 
+/* Design-system alignment */
+.dashboard-heading h1 { color: var(--text-strong); font-family: var(--font-display); font-size: 2.25rem; letter-spacing: -.045em; }.dashboard-heading p, .dashboard-stat-card p { color: var(--text-muted); opacity: 1; }.dashboard-stat-card, .dashboard-section { border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }.dashboard-stat-card h2, .dashboard-section > h2, .order-status-card h3 { color: var(--text-strong); }.order-status-card { background: var(--surface-muted); border-color: var(--border-color); }.order-status-card p { color: var(--text-muted); opacity: 1; }.low-stock-alert { border-color: color-mix(in srgb, var(--warning) 35%, var(--border-color)); background: color-mix(in srgb, var(--warning) 10%, var(--surface)); }.low-stock-alert h3, .low-stock-alert p, .low-stock-alert strong { color: var(--warning); }.recent-orders-table th { color: var(--text-muted); opacity: 1; }.recent-orders-table td { color: var(--text-color); }.recent-orders-table tbody tr:hover { background: var(--surface-muted); }
+
 .dashboard-heading {
     display: flex;
     justify-content: space-between;
