@@ -292,6 +292,35 @@ export const reviewAddressChangeRequest = async (req, res) => {
             });
         }
 
+        // A rejection never changes the order or its delivery address, so it
+        // remains safe to close a pending request after the order has moved
+        // beyond Processing. Approval continues through the RPC below, where
+        // the Processing-state guard protects address updates.
+        if (!approved) {
+            const { data, error } = await supabase
+                .from("address_change_requests")
+                .update({
+                    status: "Rejected",
+                    admin_note,
+                    reviewed_by: req.user.uid,
+                    reviewed_at: new Date().toISOString()
+                })
+                .eq("id", req.orderId)
+                .eq("status", "Pending")
+                .select()
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+                return res.status(409).json({
+                    message: "This request has already been reviewed"
+                });
+            }
+
+            return res.status(200).json(data);
+        }
+
         const { data, error } = await supabase.rpc(
             "review_order_address_change",
             {
