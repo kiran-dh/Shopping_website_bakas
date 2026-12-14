@@ -16,6 +16,40 @@ const money = (value) => `$${Number(value || 0).toFixed(2)}`;
 
 const getOrderItems = (order) => order.order_items || [];
 
+const RETURNED_STATUSES = new Set([
+    "Approved",
+    "Received",
+    "Refunded",
+    "Completed"
+]);
+
+const getRemainingOrderItems = (order, returnRequests) => {
+    const returnedByProduct = new Map();
+
+    returnRequests
+        .filter((request) => RETURNED_STATUSES.has(request.status))
+        .forEach((request) => {
+            (request.return_request_items || []).forEach((item) => {
+                const productId = Number(item.product_id);
+                returnedByProduct.set(
+                    productId,
+                    (returnedByProduct.get(productId) || 0) + Number(item.quantity || 0)
+                );
+            });
+        });
+
+    return getOrderItems(order)
+        .map((item) => ({
+            ...item,
+            quantity: Math.max(
+                0,
+                Number(item.quantity || 0) -
+                    (returnedByProduct.get(Number(item.product_id)) || 0)
+            )
+        }))
+        .filter((item) => item.quantity > 0);
+};
+
 const getProduct = (item) => {
     return Array.isArray(item.products)
         ? item.products[0]
@@ -569,13 +603,12 @@ export default function MyOrders() {
                 <div className="orders-list">
 
                     {filteredOrders.map((order) => {
-                        const items = getOrderItems(order);
-                        const expanded = expandedOrder === order.id;
-
                         const orderReturns = returnRequests.filter(
                             (request) =>
                                 Number(request.order_id) === Number(order.id)
                         );
+                        const items = getRemainingOrderItems(order, orderReturns);
+                        const expanded = expandedOrder === order.id;
 
                         const deliveredTime = order.delivered_at
                             ? new Date(order.delivered_at).getTime()
