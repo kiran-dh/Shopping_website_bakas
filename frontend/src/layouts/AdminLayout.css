@@ -24,10 +24,14 @@
 .admin-sidebar {
     width: 250px;
     min-width: 250px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
     min-height: 100vh;
     padding: 25px 16px;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
     background: var(--sidebar-bg);
     color: #f8fafc;
 }
@@ -239,6 +243,8 @@
     .admin-sidebar {
         width: 100%;
         min-width: 0;
+        position: static;
+        height: auto;
         min-height: auto;
         padding: 15px;
     }

@@ -1,6 +1,6 @@
 
 import "./SideBar.css";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
 export default function Sidebar() {
@@ -8,32 +8,32 @@ export default function Sidebar() {
 
     return (
         <aside className="sidebar">
-            <Link to="/">Home</Link>
+            <NavLink to="/" end>Home</NavLink>
             <hr />
 
-            <Link to="/cart">Cart</Link>
+            <NavLink to="/cart">Cart</NavLink>
             <hr />
 
-            <Link to="/wishList">WishList</Link>
+            <NavLink to="/wishList">WishList</NavLink>
             <hr />
 
             {user && (
                 <>
-                    <Link to="/my-orders">My Orders</Link>
+                    <NavLink to="/my-orders">My Orders</NavLink>
                     <hr />
                 </>
             )}
 
-            <Link to="/aboutUs">About Us</Link>
+            <NavLink to="/aboutUs">About Us</NavLink>
             <hr />
 
-            <Link to="/privacy">Privacy Policy</Link>
+            <NavLink to="/privacy">Privacy Policy</NavLink>
             <hr />
 
-            <Link to="/terms">Terms & Conditions</Link>
+            <NavLink to="/terms">Terms & Conditions</NavLink>
             <hr />
 
-            <Link to="/contactUs">Contact Us</Link>
+            <NavLink to="/contactUs">Contact Us</NavLink>
 
             <div className="user-section">
                 {user ? (
