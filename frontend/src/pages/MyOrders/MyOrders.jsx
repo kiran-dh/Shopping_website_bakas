@@ -648,7 +648,9 @@ export default function MyOrders() {
                                 <div className="order-card-summary">
                                     <div>
                                         <strong>
-                                            {items.length} product(s)
+                                            {items.length > 0
+                                                ? `${items.length} product(s)`
+                                                : "All items returned"}
                                         </strong>
 
                                         <span>
@@ -656,9 +658,11 @@ export default function MyOrders() {
                                         </span>
                                     </div>
 
-                                    <div className="order-total">
-                                        {money(order.total_price)}
-                                    </div>
+                                    {items.length > 0 && (
+                                        <div className="order-total">
+                                            {money(order.total_price)}
+                                        </div>
+                                    )}
                                 </div>
 
                                 {/* Return request status */}
@@ -744,7 +748,8 @@ export default function MyOrders() {
                                         </button>
                                     )}
 
-                                    {order.status === "Delivered" && (
+                                    {order.status === "Delivered" &&
+                                        items.length > 0 && (
                                         <button
                                             className="order-primary-btn"
                                             onClick={() => startReturn(order)}
@@ -782,7 +787,11 @@ export default function MyOrders() {
                                     <div className="order-details">
                                         <h3>Order items</h3>
 
-                                        {items.map((item) => {
+                                        {items.length === 0 ? (
+                                            <p className="returned-order-empty">
+                                                All items from this order have been returned.
+                                            </p>
+                                        ) : items.map((item) => {
                                             const product = getProduct(item);
 
                                             return (
