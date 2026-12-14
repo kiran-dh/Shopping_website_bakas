@@ -1182,19 +1182,22 @@ export default function MyOrders() {
                                         </span>
                                     </div>
 
-                                    <input
-                                        type="number"
-                                        min="1"
-                                        max={item.purchased_quantity}
-                                        value={item.quantity}
-                                        disabled={!item.selected}
-                                        onChange={(e) =>
-                                            updateReturnQuantity(
-                                                item.product_id,
-                                                e.target.value
-                                            )
-                                        }
-                                    />
+                                    <label className="return-quantity">
+                                        <span>Qty</span>
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            max={item.purchased_quantity}
+                                            value={item.quantity}
+                                            disabled={!item.selected}
+                                            onChange={(e) =>
+                                                updateReturnQuantity(
+                                                    item.product_id,
+                                                    e.target.value
+                                                )
+                                            }
+                                        />
+                                    </label>
                                 </div>
                             ))}
                         </div>
