@@ -23,7 +23,7 @@ const RETURNED_STATUSES = new Set([
     "Completed"
 ]);
 
-const getRemainingOrderItems = (order, returnRequests) => {
+const getReturnedQuantities = (returnRequests) => {
     const returnedByProduct = new Map();
 
     returnRequests
@@ -37,6 +37,12 @@ const getRemainingOrderItems = (order, returnRequests) => {
                 );
             });
         });
+
+    return returnedByProduct;
+};
+
+const getRemainingOrderItems = (order, returnRequests) => {
+    const returnedByProduct = getReturnedQuantities(returnRequests);
 
     return getOrderItems(order)
         .map((item) => ({
@@ -607,6 +613,8 @@ export default function MyOrders() {
                             (request) =>
                                 Number(request.order_id) === Number(order.id)
                         );
+                        const originalItems = getOrderItems(order);
+                        const returnedQuantities = getReturnedQuantities(orderReturns);
                         const items = getRemainingOrderItems(order, orderReturns);
                         const expanded = expandedOrder === order.id;
 
@@ -787,12 +795,12 @@ export default function MyOrders() {
                                     <div className="order-details">
                                         <h3>Order items</h3>
 
-                                        {items.length === 0 ? (
-                                            <p className="returned-order-empty">
-                                                All items from this order have been returned.
-                                            </p>
-                                        ) : items.map((item) => {
+                                        {originalItems.map((item) => {
                                             const product = getProduct(item);
+                                            const returnedQuantity =
+                                                returnedQuantities.get(
+                                                    Number(item.product_id)
+                                                ) || 0;
 
                                             return (
                                                 <div
@@ -822,12 +830,22 @@ export default function MyOrders() {
                                                         </span>
                                                     </div>
 
-                                                    <strong>
-                                                        {money(
-                                                            Number(item.price) *
-                                                            item.quantity
+                                                    <div className="order-item-summary">
+                                                        <strong>
+                                                            {money(
+                                                                Number(item.price) *
+                                                                item.quantity
+                                                            )}
+                                                        </strong>
+
+                                                        {returnedQuantity > 0 && (
+                                                            <span className="order-item-returned">
+                                                                {returnedQuantity === Number(item.quantity)
+                                                                    ? "Returned"
+                                                                    : `${returnedQuantity} returned`}
+                                                            </span>
                                                         )}
-                                                    </strong>
+                                                    </div>
                                                 </div>
                                             );
                                         })}
