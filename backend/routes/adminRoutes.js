@@ -49,6 +49,7 @@ router.post("/orders/:id/cancel", parseOrderId, cancelOrder);
 router.get("/address-change-requests", getAddressChangeRequests);
 router.patch(
     "/address-change-requests/:id",
+    parseOrderId,
     reviewAddressChangeRequest
 );
 
